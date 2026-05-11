@@ -93,8 +93,7 @@ const Footer = () => {
         {/* Divider */}
         <div className='border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm'>
           <p>
-            © {new Date().getFullYear()} Channelle Ministries. All rights
-            reserved.
+            © {new Date().getFullYear()} Chayil Ministries. All rights reserved.
           </p>
 
           {/* Powered by section */}
