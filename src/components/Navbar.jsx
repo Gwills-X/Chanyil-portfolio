@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import logo from "../images/CC LOGO 1_033945.png";
 
 const Navbar = () => {
   const [scrollPoint, setScrollPoint] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+  const location = useLocation();
+  const { pathname } = location;
 
   /* Detect screen size */
   useEffect(() => {
@@ -17,12 +19,16 @@ const Navbar = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  /* Track scroll */
+  /* Track scroll and reset scroll point on route change */
   useEffect(() => {
+    setTimeout(() => {
+      setScrollPoint(window.scrollY);
+    }, 1);
+
     const handleScroll = () => setScrollPoint(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   /* Prevent body scroll when menu open */
   useEffect(() => {
@@ -39,14 +45,23 @@ const Navbar = () => {
 
   const isScrolled = scrollPoint > 50;
 
+  // List of paths that have dark hero backgrounds and need white text at the top
+  const darkHeroPaths = ["/missionstrip", "/about"];
+  const isDarkHeroPage = darkHeroPaths.includes(pathname);
+
+  // Show transparent with white text only if it's desktop, not scrolled, AND on a dark hero page
+  const showWhiteText = !isMobile && !isScrolled && isDarkHeroPage;
+
   const navbarClasses = `
     fixed top-0 left-0 w-full z-50 transition-all duration-300
     ${
       isMobile
-        ? "bg-white text-black shadow-sm" // ALWAYS WHITE ON MOBILE
+        ? "bg-white text-black shadow-sm"
         : isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm text-black"
-          : "bg-transparent text-black pt-5"
+          ? "bg-white/95 backdrop-blur-md shadow-sm text-black py-2"
+          : isDarkHeroPage
+            ? "bg-transparent text-white pt-5"
+            : "  text-black pt-5"
     }
   `;
 
@@ -60,7 +75,8 @@ const Navbar = () => {
             alt='Logo'
             className='w-50 relative z-10 max-md:w-35 transition-transform duration-300'
             style={{
-              filter: !isMobile && !isScrolled ? "invert(1)" : "invert(1)",
+              // White logo at the top of dark hero pages, dark/inverted otherwise
+              filter: showWhiteText ? "brightness(0) invert(1)" : "invert(1)",
             }}
           />
         </div>
@@ -73,7 +89,7 @@ const Navbar = () => {
         {/* Mobile Toggle */}
         <button
           onClick={handleToggle}
-          className='lg:hidden z-50'
+          className='lg:hidden z-50 text-black'
           aria-label='Toggle menu'>
           {menuOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -84,7 +100,7 @@ const Navbar = () => {
         className={`lg:hidden fixed inset-0 bg-white transform transition-transform duration-500 ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}>
-        <ul className='flex flex-col items-start mt-20 ml-8 gap-6 text-lg'>
+        <ul className='flex flex-col items-start mt-20 ml-8 gap-6 text-lg text-black'>
           {navLinks(closeMenu)}
         </ul>
       </div>
@@ -111,7 +127,6 @@ const navLinks = (closeMenu) => (
     />
     <NavItem to='/missionstrip' label='Mission Trip' closeMenu={closeMenu} />
     <NavItem to='/shop' label='Shop' closeMenu={closeMenu} />
-
     <NavItem to='/testimonials' label='Testimonials' closeMenu={closeMenu} />
   </>
 );
