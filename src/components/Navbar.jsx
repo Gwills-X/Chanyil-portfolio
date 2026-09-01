@@ -46,7 +46,7 @@ const Navbar = () => {
   const isScrolled = scrollPoint > 50;
 
   // List of paths that have dark hero backgrounds and need white text at the top
-  const darkHeroPaths = ["/missionstrip", "/about"];
+  const darkHeroPaths = ["/missionstrip", "/about", "/chayil-daughters"];
   const isDarkHeroPage = darkHeroPaths.includes(pathname);
 
   // Show transparent with white text only if it's desktop, not scrolled, AND on a dark hero page

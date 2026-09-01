@@ -67,8 +67,10 @@ export default function MissionTrip() {
   const [lightboxImage, setLightboxImage] = useState(null);
 
   const stats = [
-    { label: "Lives & Souls Touched", value: "1,500+" },
-    { label: "Widows & Families Blessed", value: "350+" },
+    { label: "Widows & Families Blessed", value: "50+" },
+    { label: "People Directly Reached", value: "89+" },
+
+    { label: "Follow-up Contacts", value: "30+" },
     { label: "Hospital Wards Visited", value: "12+" },
     { label: "Hours of Prayer & Worship", value: "72+" },
   ];
@@ -131,7 +133,7 @@ export default function MissionTrip() {
 
       {/* Impact Statistics Bar */}
       <section className='bg-yellow-400 text-slate-950 py-12 px-6 shadow-inner'>
-        <div className='max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center'>
+        <div className='max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 text-center'>
           {stats.map((stat, index) => (
             <motion.div
               key={index}
@@ -326,34 +328,6 @@ export default function MissionTrip() {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {lightboxImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxImage(null)}
-            className='fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4'>
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className='relative max-w-5xl max-h-[90vh] overflow-hidden rounded-2xl'>
-              <button
-                onClick={() => setLightboxImage(null)}
-                className='absolute top-4 right-4 z-10 bg-black/70 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black transition shadow-lg'>
-                ✕
-              </button>
-              <img
-                src={lightboxImage}
-                alt='Enlarged mission impact view'
-                className='w-full h-auto max-h-[85vh] object-contain rounded-xl shadow-2xl'
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
       {/* Evangelism & Street Outreach Section */}
       <section className='bg-white py-24 px-6 border-t border-slate-100'>
         <div className='max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center'>
@@ -371,26 +345,27 @@ export default function MissionTrip() {
             </h2>
             <p className='text-gray-600 leading-relaxed text-lg'>
               Beyond organized conferences, our teams took the message directly
-              to the streets, marketplaces, and neighborhoods. Lives were
-              transformed as the Gospel was preached with boldness, accompanied
-              by tracts distribution, personal one-on-one counseling, and
-              dynamic street-side worship.
+              to the streets, marketplaces, and neighborhoods. The Gospel was
+              shared and prayer was offered to approximately 89 people directly,
+              while about 150 people heard the message. We collected
+              approximately 30 contacts for follow-up (15 currently documented,
+              with remaining volunteer submissions expected tomorrow).
             </p>
             <div className='grid grid-cols-2 gap-6 pt-2'>
               <div className='border-l-4 border-yellow-400 pl-4'>
                 <div className='text-2xl md:text-3xl font-black text-slate-900'>
-                  500+
+                  89
                 </div>
                 <div className='text-sm text-gray-500 font-medium uppercase tracking-wider mt-1'>
-                  Gospel Tracts Shared
+                  People Directly Reached
                 </div>
               </div>
               <div className='border-l-4 border-yellow-400 pl-4'>
                 <div className='text-2xl md:text-3xl font-black text-slate-900'>
-                  100%
+                  30
                 </div>
                 <div className='text-sm text-gray-500 font-medium uppercase tracking-wider mt-1'>
-                  Hearts Reached
+                  Follow-up Contacts
                 </div>
               </div>
             </div>
@@ -441,6 +416,35 @@ export default function MissionTrip() {
           </a>
         </div>
       </section>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {lightboxImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxImage(null)}
+            className='fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4'>
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className='relative max-w-5xl max-h-[90vh] overflow-hidden rounded-2xl'>
+              <button
+                onClick={() => setLightboxImage(null)}
+                className='absolute top-4 right-4 z-10 bg-black/70 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black transition shadow-lg'>
+                ✕
+              </button>
+              <img
+                src={lightboxImage}
+                alt='Enlarged mission impact view'
+                className='w-full h-auto max-h-[85vh] object-contain rounded-xl shadow-2xl'
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
