@@ -75,13 +75,13 @@ export default function MissionTrip() {
   const [lightboxImage, setLightboxImage] = useState(null);
 
   const stats = [
-    { label: "Lives & Souls Touched", value: "1,500+" },
+    { label: "Individuals & Families Supported", value: "60+" },
 
-    { label: "Widows & Families Blessed", value: "350+" },
+    { label: "Business Grants Awarded", value: "2" },
 
-    { label: "Hospital Wards Visited", value: "12+" },
+    { label: "Hospital Wards Visited", value: "2" },
 
-    { label: "Hours of Prayer & Worship", value: "72+" },
+    { label: "People Heard the Gospel", value: "150" },
   ];
 
   return (
@@ -107,9 +107,11 @@ export default function MissionTrip() {
           </h1>
 
           <p className='text-lg md:text-xl text-gray-300 font-light leading-relaxed max-w-xl'>
-            “Arise, shine; for your light has come.” – Isaiah 60:1. Thank you to
-            every partner, donor, and prayer warrior for pouring your hearts
-            into this life-changing August 2026 outreach!
+            From community outreaches and serving vulnerable families, to the
+            Children’s Home, evangelism, prayer, empowerment and the CHAYIL
+            Conference — it was a powerful journey of faith, service, impact and
+            Kingdom purpose. Thank you to everyone who prayed, gave, served and
+            stood with us. ✨
           </p>
 
           <div className='flex flex-wrap justify-center lg:justify-start gap-4 pt-4'>
@@ -182,14 +184,13 @@ export default function MissionTrip() {
           </span>
 
           <h2 className='text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900'>
-            Carrying His Love to Every Corner of Jos
+            Mission Trip Impact
           </h2>
 
           <p className='text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed'>
-            Through intense prayer, practical acts of kindness, and the
-            unfailing power of the Gospel, Chayil Ministries brought radiant
-            hope across Plateau State. Every hug shared, every meal given, and
-            every prayer uttered was a testament of God's unfailing grace.
+            Our mission was simple: to serve, empower and bring hope to
+            individuals and families. Through this mission trip, we were able to
+            make a tangible difference across communities in Nigeria.
           </p>
         </motion.div>
 
@@ -205,9 +206,9 @@ export default function MissionTrip() {
           </div>
 
           <p className='text-xl md:text-2xl font-medium text-slate-800 italic relative z-10 leading-relaxed'>
-            "Seeing the tears of joy turn into radiant smiles on the faces of
-            widows and children reminds us why we answered the call. We didn't
-            just visit; we embraced family."
+            "Every moment reminded us that there is work to be done, lives to
+            touch and light to shine. ✨ Thank you to everyone who prayed, gave,
+            served and stood with us."
           </p>
 
           <div className='mt-4 font-semibold text-slate-900 tracking-wide uppercase text-sm'>
@@ -237,10 +238,8 @@ export default function MissionTrip() {
             </h3>
 
             <p className='text-gray-600 leading-relaxed text-lg'>
-              We extended practical love, physical provisions, and spiritual
-              comfort to precious widows and families in local communities,
-              reminding them that they are seen, valued, and deeply cherished by
-              God.
+              Individuals & Families Financially Supported included widows,
+              orphans and vulnerable families in the community.
             </p>
           </motion.div>
 
@@ -274,9 +273,10 @@ export default function MissionTrip() {
             </h3>
 
             <p className='text-gray-600 leading-relaxed text-lg'>
-              Visiting children’s homes brought radiant joy! We shared laughter,
-              gifts, educational supplies, and powerful moments of prayer and
-              encouragement with the next generation of champions.
+              Business Grants Awarded: Supporting young women with resources to
+              build sustainable businesses. Plus 10+ People Given Private
+              Mentorship Access, creating space for personal guidance, growth
+              and opportunity.
             </p>
           </motion.div>
 
@@ -311,9 +311,8 @@ export default function MissionTrip() {
             </h3>
 
             <p className='text-gray-600 leading-relaxed text-lg'>
-              Walking through hospital wards, our team brought divine comfort to
-              patients and strength to hardworking healthcare staff, ministering
-              healing, peace, and hope in rooms of need.
+              2 Hospital Wards Visited, bringing encouragement, prayer and
+              practical support to patients and families.
             </p>
           </motion.div>
 
@@ -417,11 +416,9 @@ export default function MissionTrip() {
             </h2>
 
             <p className='text-gray-600 leading-relaxed text-lg'>
-              Beyond organized conferences, our teams took the message directly
-              to the streets, marketplaces, and neighborhoods. Lives were
-              transformed as the Gospel was preached with boldness, accompanied
-              by tracts distribution, personal one-on-one counseling, and
-              dynamic street-side worship.
+              The message of hope and faith was shared with approximately 150
+              people. Beyond organized conferences, our teams took the message
+              directly to the streets, marketplaces, and neighborhoods.
             </p>
 
             <div className='grid grid-cols-2 gap-6 pt-2'>
@@ -438,7 +435,7 @@ export default function MissionTrip() {
                   30
                 </div>
                 <div className='text-sm text-gray-500 font-medium uppercase tracking-wider mt-1'>
-                  Follow-up Contacts
+                  Follow-up Contacts Collected
                 </div>
               </div>
             </div>
