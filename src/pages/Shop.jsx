@@ -89,7 +89,7 @@ const resources = [
 
 const Shop = () => {
   return (
-    <main className='bg-white text-black overflow-hidden'>
+    <main className='shop-page bg-white text-black overflow-hidden'>
       {/* HERO SECTION */}
       <section className='py-28 px-6 bg-gray-50'>
         <motion.div

@@ -90,7 +90,7 @@ const Speaking = () => {
   };
 
   return (
-    <main className="bg-white overflow-x-hidden">
+    <main className="speaking-page bg-white overflow-x-hidden">
      
 
       {/* ================= HERO ================= */}

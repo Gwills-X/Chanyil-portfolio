@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const NotFound = () => {
 	return (
-		<main className='min-h-screen flex items-center justify-center bg-white px-6'>
+		<main className='not-found-page min-h-screen flex items-center justify-center bg-white px-6'>
 			<motion.div
 				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}

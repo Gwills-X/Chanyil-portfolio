@@ -9,7 +9,7 @@ const ChayilKingdomGlobal = () => {
   const deepText = "text-gray-900";
 
   return (
-    <main className='bg-white overflow-x-hidden selection:bg-[#B8860B] selection:text-white'>
+    <main className='kingdom-page bg-white overflow-x-hidden selection:bg-[#C5A15B] selection:text-white'>
       {/* ================= SECTION 1: CHAYIL KINGDOM ================= */}
       <section className='relative min-h-screen flex flex-col items-center justify-center px-6 py-10'>
         {/* Logo Placement */}

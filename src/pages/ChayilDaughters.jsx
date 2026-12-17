@@ -91,7 +91,7 @@ const ChayilDaughters = () => {
   return (
     <main className='bg-white'>
       {/* ================= HEADER ================= */}
-      <section className='py-24 px-6 h-dvh relative flex items-center justify-center bg-gray-700'>
+      <section className='chayil-hero py-24 px-6 h-dvh relative flex items-center justify-center bg-gray-700'>
         <img
           src={backgroundPic}
           alt='God’s Chayil Daughters'

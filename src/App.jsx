@@ -17,6 +17,10 @@ import ScrollToTop from "./components/ScrollToTop";
 import Shop from "./pages/Shop";
 import MissionTrip from "./pages/MissionTrip";
 const App = () => {
+  const isLocalPreview =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
   return (
     <div>
       <Router>
@@ -41,7 +45,7 @@ const App = () => {
         </div>
         <Footer />
       </Router>
-      <Analytics />
+      {!isLocalPreview && <Analytics />}
     </div>
   );
 };

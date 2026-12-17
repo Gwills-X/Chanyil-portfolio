@@ -85,7 +85,7 @@ export default function MissionTrip() {
   ];
 
   return (
-    <div className='w-full min-h-screen bg-slate-50 text-gray-900 font-sans selection:bg-yellow-400 selection:text-slate-950'>
+    <div className='mission-page w-full min-h-screen bg-slate-50 text-gray-900 font-sans selection:bg-[#C5A15B] selection:text-white'>
       {/* Hero Section */}
 
       <section className='relative w-full min-h-[90vh] flex flex-col lg:flex-row items-center justify-between px-6 md:px-16 lg:px-24 pt-32 pb-20 bg-gradient-to-br from-slate-950 via-zinc-900 to-slate-900 text-white overflow-hidden'>

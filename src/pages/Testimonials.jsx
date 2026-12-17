@@ -6,7 +6,7 @@ import Talks from "../components/Talks";
 
 const Testimonials = () => {
   return (
-    <section className='relative py-15 px-6 overflow-hidden'>
+    <section className='testimonials-page relative py-15 px-6 overflow-hidden'>
       <div
         className='absolute inset-0 bg-gradient-to-br 
         from-indigo-600/10 via-purple-600/10 to-pink-600/10'

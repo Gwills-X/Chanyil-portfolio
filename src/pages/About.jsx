@@ -12,7 +12,7 @@ const About = () => {
     <main className='bg-white text-black overflow-hidden'>
       {/* ================= HERO HEADER ================= */}
 
-      <section className='py-24 px-6 bg-gradient-to-r from-gray-500 via-gray-600 to-gray-500 relative h-dvh flex flex-col justify-center items-center bg-top'>
+      <section className='about-hero py-24 px-6 relative h-dvh flex flex-col justify-center items-center bg-top'>
         {/* Background Image */}
         <img
           src={familyPic}
