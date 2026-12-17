@@ -6,11 +6,8 @@ import Talks from "../components/Talks";
 
 const Testimonials = () => {
   return (
-    <section className='testimonials-page relative py-15 px-6 overflow-hidden'>
-      <div
-        className='absolute inset-0 bg-gradient-to-br 
-        from-indigo-600/10 via-purple-600/10 to-pink-600/10'
-      />
+    <section className='testimonials-page relative overflow-hidden px-6 pb-16 pt-28 md:pt-32'>
+      <div className='absolute inset-0 bg-[radial-gradient(circle_at_86%_8%,rgba(197,161,91,.10),transparent_18rem)]' />
 
       <div className='relative max-w-6xl mx-auto'>
         <motion.div
@@ -18,15 +15,18 @@ const Testimonials = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className=' flex justify-center text-center gap-1 items-center my-20'>
-          <div className='text-center md:text-left'>
-            <h2 className='text-4xl text-center md:text-5xl font-bold text-black'>
-              Lives Transformed
-            </h2>
-            <p className='mt-6 text-gray-800 max-w-xl text-center'>
-              Stories of what God has done through obedience, community, and
-              faith. Through mentorship, leadership, and devotion, lives have
-              been transformed for God’s glory.
+          className='mx-auto mb-14 max-w-7xl'>
+          <div className='grid items-end gap-6 md:grid-cols-[.72fr_1.28fr]'>
+            <div>
+              <span className='hero-eyebrow'>REAL PEOPLE · REAL IMPACT</span>
+              <h2 className='mt-4 text-5xl leading-[.94] md:text-7xl font-serif text-[#101A32]'>
+                Lives
+                <em className='block text-[#702C42]'>transformed.</em>
+              </h2>
+            </div>
+            <p className='max-w-xl text-lg leading-8 text-[#667085] md:justify-self-end'>
+              Stories of what God has done through obedience, community and
+              faith—shared through mentorship, leadership and devotion.
             </p>
           </div>
         </motion.div>
@@ -41,9 +41,32 @@ const Testimonials = () => {
         </div>
 
         {/* DESKTOP: Grid */}
-        <div className='hidden md:grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
+        <div className='hidden md:grid gap-6 md:grid-cols-12'>
           {testimonials.map((t, i) => (
-            <TestimonialCard key={i} t={t} />
+            <div
+              key={i}
+              className={
+                i === 0
+                  ? "md:col-span-7"
+                  : i === 1
+                    ? "md:col-span-5"
+                    : i === 2
+                      ? "md:col-span-4"
+                      : i === 3
+                        ? "md:col-span-4"
+                        : i === 4
+                          ? "md:col-span-4"
+                          : i === 5
+                            ? "md:col-span-5"
+                            : i === 6
+                              ? "md:col-span-7"
+                              : i === 7
+                                ? "md:col-span-6"
+                                : "md:col-span-6"
+              }
+            >
+              <TestimonialCard t={t} featured={i === 0 || i === 6} />
+            </div>
           ))}
         </div>
       </div>

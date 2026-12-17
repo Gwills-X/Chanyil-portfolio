@@ -39,10 +39,11 @@ const Talks = () => {
             <div className='lg:w-1/2 relative aspect-video'>
               <iframe
                 className='w-full h-full'
-                src={`https://www.youtube.com/embed/${talk.videoId}`}
+                src={`https://www.youtube-nocookie.com/embed/${talk.videoId}?rel=0&modestbranding=1`}
                 title={talk.title}
                 allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                 allowFullScreen
+                referrerPolicy='strict-origin-when-cross-origin'
               />
             </div>
 
@@ -74,6 +75,14 @@ const Talks = () => {
                 <span>{talk.event}</span>
                 <span>{talk.year}</span>
               </div>
+              <a
+                href={`https://www.youtube.com/watch?v=${talk.videoId}`}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='mt-5 inline-flex w-fit items-center border-b border-[#702C42] pb-1 text-xs font-black uppercase tracking-[0.14em] text-[#702C42]'
+              >
+                Watch on YouTube
+              </a>
             </div>
           </div>
         ))}

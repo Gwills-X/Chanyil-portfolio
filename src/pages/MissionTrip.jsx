@@ -88,25 +88,26 @@ export default function MissionTrip() {
     <div className='mission-page w-full min-h-screen bg-slate-50 text-gray-900 font-sans selection:bg-[#C5A15B] selection:text-white'>
       {/* Hero Section */}
 
-      <section className='relative w-full min-h-[90vh] flex flex-col lg:flex-row items-center justify-between px-6 md:px-16 lg:px-24 pt-32 pb-20 bg-gradient-to-br from-slate-950 via-zinc-900 to-slate-900 text-white overflow-hidden'>
-        <div className='absolute top-1/4 left-10 w-80 h-80 bg-yellow-500/15 rounded-full blur-[120px] pointer-events-none' />
+      <section className='relative w-full overflow-hidden bg-[#101A32] px-6 pb-16 pt-28 text-white md:pb-20 md:pt-32'>
+        <div className='absolute -right-20 top-10 h-72 w-72 rounded-full border border-[#C5A15B]/20' />
+        <div className='absolute -bottom-28 left-10 h-64 w-64 rounded-full border border-[#702C42]/50' />
 
-        <div className='absolute bottom-10 right-10 w-96 h-96 bg-amber-600/15 rounded-full blur-[140px] pointer-events-none' />
-
+        <div className='relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.92fr_1.08fr] lg:gap-16'>
         <motion.div
-          className='lg:w-1/2 z-10 text-center lg:text-left space-y-6'
+          className='z-10 space-y-6'
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}>
-          <span className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 font-medium text-sm tracking-wider uppercase backdrop-blur-sm'>
-            🔥 Mission Accomplished • Jos 2026
+          <span className='inline-flex items-center gap-2 border-l-2 border-[#C5A15B] pl-3 text-xs font-black tracking-[0.16em] text-[#C5A15B]'>
+            MISSION ACCOMPLISHED · JOS 2026
           </span>
 
-          <h1 className='text-4xl md:text-6xl font-extrabold tracking-tight leading-tight'>
-            The Glory of God in <span className='text-yellow-400'>Nigeria</span>
+          <h1 className='text-5xl leading-[.94] md:text-7xl font-serif font-semibold'>
+            The Glory of God
+            <em className='block text-[#C5A15B]'>in Nigeria.</em>
           </h1>
 
-          <p className='text-lg md:text-xl text-gray-300 font-light leading-relaxed max-w-xl'>
+          <p className='max-w-xl text-lg leading-8 text-white/72'>
             From community outreaches and serving vulnerable families, to the
             Children’s Home, evangelism, prayer, empowerment and the CHAYIL
             Conference — it was a powerful journey of faith, service, impact and
@@ -114,10 +115,10 @@ export default function MissionTrip() {
             stood with us. ✨
           </p>
 
-          <div className='flex flex-wrap justify-center lg:justify-start gap-4 pt-4'>
+          <div className='flex flex-wrap gap-3 pt-2'>
             <a
               href='#impact'
-              className='bg-yellow-400 text-slate-950 font-bold px-8 py-3.5 rounded-xl hover:bg-yellow-300 transition shadow-lg shadow-yellow-400/20 transform hover:-translate-y-0.5'>
+              className='premium-primary border-[#C5A15B] bg-[#C5A15B] text-[#101A32]'>
               View Impact Gallery
             </a>
 
@@ -131,11 +132,11 @@ export default function MissionTrip() {
         </motion.div>
 
         <motion.div
-          className='lg:w-1/2 w-full mt-12 lg:mt-0 z-10'
+          className='relative z-10 w-full'
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}>
-          <div className='relative aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black ring-1 ring-white/10'>
+          <div className='relative aspect-video w-full overflow-hidden rounded-[1rem_4.5rem_1rem_4.5rem] border border-white/15 bg-black shadow-2xl'>
             <video
               src={missionsVideo}
               controls
@@ -146,6 +147,7 @@ export default function MissionTrip() {
             />
           </div>
         </motion.div>
+        </div>
       </section>
 
       {/* Impact Statistics Bar */}

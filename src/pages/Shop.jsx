@@ -91,30 +91,35 @@ const Shop = () => {
   return (
     <main className='shop-page bg-white text-black overflow-hidden'>
       {/* HERO SECTION */}
-      <section className='py-28 px-6 bg-gray-50'>
+      <section className='shop-hero px-6 pb-16 pt-28 md:pb-20 md:pt-32'>
         <motion.div
           initial='initial'
           animate='animate'
           variants={fadeUp}
           transition={{ duration: 0.8 }}
-          className='max-w-4xl mx-auto text-center'>
-          <h1 className='text-4xl md:text-5xl font-serif mb-6'>
-            Resources for Faith & Growth
+          className='mx-auto max-w-7xl'>
+          <span className='hero-eyebrow'>TOOLS FOR THE JOURNEY</span>
+          <h1 className='mt-5 max-w-4xl text-5xl leading-[.94] md:text-7xl font-serif text-[#101A32]'>
+            Faith for real life.
+            <em className='block text-[#702C42]'>Wisdom you can carry.</em>
           </h1>
-          <p className='text-xl text-gray-600 max-w-2xl mx-auto'>
-            Tools for spiritual encouragement, practical guidance, and deeper
-            intimacy with God.
+          <p className='mt-7 max-w-2xl text-lg leading-8 text-[#667085] md:text-xl'>
+            Practical resources for prayer, motherhood, prophetic alignment and
+            deeper intimacy with God.
           </p>
         </motion.div>
       </section>
 
       {/* RESOURCES SECTION */}
-      <section className='py-20 px-6'>
-        <div className='max-w-6xl mx-auto space-y-32'>
+      <section className='px-6 py-20 md:py-24'>
+        <div className='mx-auto max-w-7xl space-y-24 md:space-y-32'>
           {resources.map((resource, index) => (
             <div
               key={index}
-              className={`flex flex-col ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-12 items-center`}>
+              className={`grid items-center gap-10 lg:grid-cols-[.82fr_1.18fr] lg:gap-16 ${
+                index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
+              }`}
+            >
               {/* SINGLE BOOK IMAGE */}
               <motion.div
                 initial='initial'
@@ -122,11 +127,12 @@ const Shop = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
                 transition={{ duration: 0.7 }}
-                className='w-full md:w-1/2 flex justify-center'>
+                className='relative flex justify-center'>
+                <div className='absolute -left-4 top-8 h-[78%] w-1 bg-[#C5A15B]' />
                 <img
                   src={resource.image}
                   alt={resource.title}
-                  className='w-full max-w-sm rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-500'
+                  className='relative z-10 max-h-[520px] w-full max-w-md object-contain shadow-[0_28px_70px_rgba(16,26,50,.14)] transition-transform duration-500 hover:-translate-y-2'
                 />
               </motion.div>
 
@@ -137,7 +143,7 @@ const Shop = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
                 transition={{ duration: 0.7 }}
-                className='w-full md:w-1/2 space-y-6'>
+                className='space-y-6 border-t border-[#101A32]/10 pt-8'>
                 <div>
                   <h2 className='text-3xl font-serif font-bold text-gray-900'>
                     {resource.title}
@@ -155,7 +161,7 @@ const Shop = () => {
                   href={resource.link}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='inline-block mt-4 px-10 py-4 bg-black text-white rounded-full font-semibold hover:bg-gray-800 transition shadow-lg hover:shadow-xl'>
+                  className='premium-primary mt-5'>
                   Get the Resource
                 </a>
               </motion.div>
@@ -165,18 +171,25 @@ const Shop = () => {
       </section>
 
       {/* PERSONAL NOTE */}
-      <section className='py-24 px-6 bg-gray-50'>
+      <section className='px-6 py-20 md:py-24'>
         <motion.div
           initial='initial'
           whileInView='animate'
           viewport={{ once: true }}
           variants={fadeUp}
           transition={{ duration: 0.7 }}
-          className='max-w-3xl mx-auto text-center space-y-8'>
-          <h2 className='text-3xl font-serif text-gray-900'>
-            A Personal Note from Channelle
-          </h2>
-          <div className='space-y-6 text-lg text-gray-700 leading-relaxed italic'>
+          className='mx-auto grid max-w-7xl overflow-hidden rounded-[1.25rem_5rem_1.25rem_5rem] bg-[#F8EDEF] lg:grid-cols-[.72fr_1.28fr]'>
+          <div className='flex flex-col justify-center bg-[#101A32] px-7 py-12 text-white md:px-12'>
+            <span className='text-xs font-black uppercase tracking-[0.18em] text-[#C5A15B]'>
+              From Channelle
+            </span>
+            <h2 className='mt-4 text-4xl leading-[.98] md:text-5xl font-serif'>
+              A personal
+              <em className='block text-[#C5A15B]'>note.</em>
+            </h2>
+          </div>
+          <div className='grid gap-6 px-7 py-12 md:px-12 md:py-16'>
+            <div className='space-y-6 text-lg text-[#667085] leading-8 font-serif italic'>
             <p>
               "Many of these resources were first written in private moments
               with God — through prayer, surrender, and obedience."
@@ -185,29 +198,35 @@ const Shop = () => {
               "They are not simply teachings, but tools that have helped shape
               my own journey of healing, leadership, motherhood, and faith."
             </p>
+            </div>
           </div>
         </motion.div>
       </section>
 
       {/* COMMUNITY CTA */}
-      <section className='py-32 px-6'>
+      <section className='px-6 pb-24 pt-8 md:pb-28'>
         <motion.div
           initial='initial'
           whileInView='animate'
           viewport={{ once: true }}
           variants={fadeUp}
           transition={{ duration: 0.7 }}
-          className='max-w-4xl mx-auto text-center bg-black text-white p-12 rounded-3xl space-y-8'>
-          <h2 className='text-3xl font-serif'>Join the Community</h2>
-          <p className='text-lg text-gray-300 max-w-2xl mx-auto'>
-            A global community of women committed to walking in faith, purpose,
-            and obedience to God.
+          className='mx-auto overflow-hidden rounded-[1.25rem_5.5rem_1.25rem_5.5rem] bg-[#101A32] px-7 py-14 text-center text-white md:px-14 md:py-16'>
+          <span className='text-xs font-black uppercase tracking-[0.18em] text-[#C5A15B]'>
+            Keep growing
+          </span>
+          <h2 className='mt-5 text-4xl md:text-6xl font-serif'>
+            Join the <em className='text-[#C5A15B]'>community.</em>
+          </h2>
+          <p className='mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/70'>
+            Walk in faith, purpose and obedience alongside women across the
+            world.
           </p>
           <a
             href='https://chat.whatsapp.com/EOnBG5GXi7tIIIASheh5rd?mode=hq2tcli'
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-block px-12 py-4 bg-white text-black rounded-full font-bold hover:bg-gray-200 transition'>
+            className='premium-primary mt-8 border-[#C5A15B] bg-[#C5A15B] text-[#101A32]'>
             Join the Daughters
           </a>
         </motion.div>

@@ -5,14 +5,15 @@ import logo from "../images/CC LOGO 1_033945.png";
 const Navbar = () => {
   const [scrollPoint, setScrollPoint] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1200);
   const location = useLocation();
   const { pathname } = location;
 
   /* Detect screen size */
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 1024);
+      setIsMobile(window.innerWidth < 1200);
+      if (window.innerWidth >= 1200) setMenuOpen(false);
     };
 
     window.addEventListener("resize", handleResize);
@@ -34,7 +35,12 @@ const Navbar = () => {
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
     return () => {
+      window.removeEventListener("keydown", handleEscape);
       document.body.classList.remove("menu-open");
       document.body.style.overflow = "";
     };
@@ -48,7 +54,7 @@ const Navbar = () => {
   const isScrolled = scrollPoint > 50;
 
   // List of paths that have dark hero backgrounds and need white text at the top
-  const darkHeroPaths = ["/missionstrip", "/about", "/chayil-daughters"];
+  const darkHeroPaths = ["/missionstrip"];
   const isDarkHeroPage = darkHeroPaths.includes(pathname);
 
   // Show transparent with white text only if it's desktop, not scrolled, AND on a dark hero page
@@ -58,7 +64,9 @@ const Navbar = () => {
     fixed top-0 left-0 w-full z-50 transition-all duration-300
     ${
       isMobile
-        ? "nav-shell-mobile"
+        ? isDarkHeroPage
+          ? "nav-shell-mobile nav-shell-dark"
+          : "nav-shell-mobile"
         : isScrolled
           ? "nav-shell-scrolled"
           : isDarkHeroPage
@@ -76,14 +84,11 @@ const Navbar = () => {
             src={logo}
             alt='Logo'
             className='nav-logo w-44 relative z-10 max-md:w-36 transition-transform duration-300'
-            style={{
-              filter: showWhiteText ? "brightness(0) invert(1)" : "none",
-            }}
           />
         </div>
 
         {/* Desktop Menu */}
-        <ul className='hidden lg:flex items-center gap-5 text-sm xl:text-base'>
+        <ul className='desktop-nav-links hidden items-center gap-5 text-sm xl:text-base'>
           {navLinks(closeMenu)}
         </ul>
 
@@ -96,11 +101,24 @@ const Navbar = () => {
         </button>
       </div>
 
+      {menuOpen && (
+        <button
+          type='button'
+          className='mobile-menu-backdrop'
+          aria-label='Close menu'
+          onClick={closeMenu}
+        />
+      )}
+
       {/* Mobile Menu */}
       <div
         className={`mobile-menu-panel fixed inset-0 bg-white transform transition-transform duration-500 ${
           menuOpen ? "menu-open" : ""
         }`}>
+        <div className='mobile-menu-intro'>
+          <span>Channelle Chayil</span>
+          <p>Faith · Purpose · Kingdom</p>
+        </div>
         <ul className='flex flex-col items-start mt-20 ml-8 gap-6 text-lg text-black'>
           {navLinks(closeMenu)}
         </ul>

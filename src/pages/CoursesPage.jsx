@@ -150,24 +150,26 @@ const CoursesPage = () => {
   return (
     <main className='courses-page bg-white'>
       {/* HERO */}
-      <section className='pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white px-6 lg:px-20'>
-        <div className='max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center'>
+      <section className='courses-hero overflow-hidden px-6 pb-16 pt-28 md:pt-32'>
+        <div className='mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16'>
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             className='space-y-6'>
-            <h1 className='text-5xl md:text-6xl font-serif font-semibold text-gray-900'>
-              Work With Channelle
+            <span className='hero-eyebrow'>FORMATION · LEADERSHIP · PURPOSE</span>
+            <h1 className='text-5xl leading-[.94] md:text-7xl font-serif font-semibold text-[#101A32]'>
+              Grow into who
+              <em className='block text-[#702C42]'>you are becoming.</em>
             </h1>
 
-            <p className='text-lg md:text-xl text-gray-700'>
-              Mentorship, leadership development, and strategic guidance
-              designed to equip women.
+            <p className='max-w-xl text-lg leading-8 text-[#667085] md:text-xl'>
+              Transformational courses, mentorship and strategic guidance for
+              women ready to lead with faith, wisdom and courage.
             </p>
 
-            <p className='italic text-gray-600'>
-              “As iron sharpens iron…” — Proverbs 27:17
+            <p className='border-l-2 border-[#C5A15B] pl-5 font-serif italic text-[#702C42]'>
+              “As iron sharpens iron, so one person sharpens another.” — Proverbs 27:17
             </p>
           </motion.div>
 
@@ -175,53 +177,87 @@ const CoursesPage = () => {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}>
-            <img
-              src={profile}
-              alt='Chayil Courses'
-              className='rounded-2xl shadow-2xl w-full h-[500px] object-cover'
-            />
+            <div className='relative min-h-[480px] lg:min-h-[590px]'>
+              <div className='absolute inset-y-0 right-0 w-[92%] overflow-hidden rounded-[1rem_5.5rem_1rem_5.5rem] bg-[#F5F0E8] shadow-[0_32px_80px_rgba(16,26,50,.16)]'>
+                <img
+                  src={profile}
+                  alt='Chayil Courses'
+                  className='h-full w-full object-cover object-center'
+                />
+                <div className='absolute inset-0 bg-gradient-to-t from-[#101A32]/25 via-transparent to-transparent' />
+              </div>
+              <div className='absolute bottom-8 left-0 max-w-[210px] border-l-2 border-[#C5A15B] bg-white px-5 py-4 shadow-[0_18px_45px_rgba(16,26,50,.12)]'>
+                <p className='text-xs font-black uppercase tracking-[0.16em] text-[#702C42]'>
+                  Faith · Focus · Formation
+                </p>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* COURSES */}
-      <section className='py-28 px-6'>
-        <div className='max-w-7xl mx-auto'>
+      <section className='px-6 py-24 md:py-28'>
+        <div className='mx-auto max-w-7xl'>
           {courses.map((section, index) => (
-            <div key={index} className='mb-28'>
-              <h2 className='text-3xl font-serif text-center mb-16'>
-                {section.category}
-              </h2>
+            <div key={index} className='mb-24 md:mb-32'>
+              <div className='mb-10 grid items-end gap-5 border-b border-[#101A32]/10 pb-8 md:grid-cols-[.72fr_1.28fr]'>
+                <div>
+                  <span className='text-xs font-black uppercase tracking-[0.18em] text-[#702C42]'>
+                    0{index + 1} / Collection
+                  </span>
+                  <h2 className='mt-4 text-4xl leading-[.96] text-[#101A32] md:text-6xl font-serif'>
+                    {section.category}
+                  </h2>
+                </div>
+                <p className='max-w-xl text-base leading-7 text-[#667085] md:justify-self-end'>
+                  Designed for intentional growth, practical formation and
+                  Kingdom-minded results.
+                </p>
+              </div>
 
-              <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-10'>
+              <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
                 {section.items.map((course, i) => (
                   <motion.div
                     key={i}
                     whileHover={{ y: -6 }}
-                    className='border rounded-2xl p-8 bg-white shadow-sm hover:shadow-xl transition'>
-                    <h3 className='text-xl font-semibold mb-3'>
+                    className={`group flex min-h-[440px] flex-col border border-[#101A32]/10 bg-white px-7 py-8 shadow-[0_16px_42px_rgba(16,26,50,.07)] transition hover:shadow-[0_26px_64px_rgba(16,26,50,.12)] ${
+                      i === 0 ? "lg:-translate-y-4" : i === 1 ? "lg:translate-y-4" : ""
+                    }`}
+                  >
+                    <div className='mb-8 flex items-center justify-between'>
+                      <span className='text-xs font-black tracking-[0.16em] text-[#C5A15B]'>
+                        0{i + 1}
+                      </span>
+                      <span className='border-l-2 border-[#702C42] pl-3 text-xs font-black uppercase tracking-[0.12em] text-[#702C42]'>
+                        {course.price}
+                      </span>
+                    </div>
+                    <h3 className='text-2xl leading-tight font-serif text-[#101A32]'>
                       {course.title}
                     </h3>
 
-                    <p className='text-gray-700 mb-3'>{course.desc}</p>
+                    <p className='mt-4 text-sm leading-7 text-[#667085]'>{course.desc}</p>
 
-                    <p className='text-sm text-gray-600'>
-                      <strong>Duration:</strong> {course.duration}
-                    </p>
+                    <div className='mt-6 grid gap-3 border-y border-[#101A32]/10 py-5 text-sm'>
+                      <p className='text-[#667085]'>
+                        <strong className='mr-2 text-[#101A32]'>Duration</strong>
+                        {course.duration}
+                      </p>
 
-                    <p className='text-sm text-gray-600'>
-                      <strong>Format:</strong> {course.format}
-                    </p>
+                      <p className='text-[#667085]'>
+                        <strong className='mr-2 text-[#101A32]'>Format</strong>
+                        {course.format}
+                      </p>
+                    </div>
 
-                    <p className='text-sm mb-4'>
-                      <strong>Investment:</strong> {course.price}
-                    </p>
+                    <div className='mt-auto pt-6'>
 
                     {/* WATCH VIDEO */}
                     {course.video && (
                       <button
                         onClick={() => setActiveVideo(course.video)}
-                        className='w-full mb-3 px-6 py-3 bg-gray-100 rounded-full hover:bg-gray-200'>
+                        className='mb-3 w-full border border-[#101A32]/12 bg-[#F8EDEF] px-5 py-3 text-sm font-black text-[#702C42] transition hover:bg-[#101A32] hover:text-white'>
                         ▶ Watch Preview
                       </button>
                     )}
@@ -230,9 +266,10 @@ const CoursesPage = () => {
                       href={course.link}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='inline-block w-full text-center px-6 py-3 border border-black rounded-full hover:bg-black hover:text-white transition'>
+                      className='premium-primary w-full'>
                       {course.cta}
                     </a>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -245,12 +282,13 @@ const CoursesPage = () => {
 
       {/* VIDEO MODAL */}
       {activeVideo && (
-        <div className='fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 px-4'>
-          <div className='relative flex items-center justify-center w-full'>
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-[#101A32]/92 px-4 backdrop-blur-md'>
+          <div className='relative flex w-full items-center justify-center'>
             {/* Close Button */}
             <button
               onClick={() => setActiveVideo(null)}
-              className='absolute top-4 right-4 text-white text-3xl z-10'>
+              aria-label='Close course preview'
+              className='absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white text-[#101A32] text-xl shadow-lg transition hover:rotate-90'>
               ✕
             </button>
 

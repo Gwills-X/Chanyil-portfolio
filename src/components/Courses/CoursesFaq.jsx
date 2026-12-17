@@ -26,11 +26,15 @@ const CoursesFAQ = () => {
   };
 
   return (
-    <section className='py-28 px-6 bg-gray-50'>
-      <div className='max-w-4xl mx-auto'>
-        <h2 className='text-3xl md:text-4xl font-serif text-center mb-12'>
-          Frequently Asked Questions
-        </h2>
+    <section className='px-6 py-24 md:py-28'>
+      <div className='mx-auto max-w-5xl overflow-hidden rounded-[1.25rem_5rem_1.25rem_5rem] border border-[#101A32]/10 bg-[#F8EDEF] px-7 py-12 md:px-12'>
+        <div className='mb-10 max-w-2xl'>
+          <span className='hero-eyebrow'>GOOD TO KNOW</span>
+          <h2 className='mt-4 text-4xl leading-[.96] text-[#101A32] md:text-6xl font-serif'>
+            Frequently asked
+            <em className='block text-[#702C42]'>questions.</em>
+          </h2>
+        </div>
 
         {faqData.map((faq, index) => (
           <div key={index} className='border-b border-gray-200 py-6'>

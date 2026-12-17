@@ -1,23 +1,24 @@
 import { motion } from "framer-motion";
-import { FaInstagram, FaYoutube, FaEnvelope, FaLink } from "react-icons/fa";
+import { FaInstagram, FaYoutube, FaLink } from "react-icons/fa";
 import myLogo from "../images/GW-Teck_Solution-logo-transparent-removebg-preview.png"; // your logo file
 
 const Footer = () => {
   return (
     <footer className='site-footer bg-black text-white' id='contact'>
-      <div className='max-w-7xl mx-auto px-6 pt-16'>
+      <div className='max-w-7xl mx-auto px-6 pt-16 pb-8'>
         {/* Top Section */}
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-14'>
+        <div className='grid grid-cols-1 md:grid-cols-[1.25fr_.75fr_.75fr] gap-10 md:gap-14'>
           {/* Brand */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}>
-            <h3 className='text-2xl font-serif mb-4'>Channelle's Ministry</h3>
-            <p className='text-gray-400 leading-relaxed'>
-              Faith-rooted speaking and worship ministry committed to love,
-              faith, and obedience.
+            <span className='footer-kicker'>WORSHIP · WORD · WOMEN · KINGDOM</span>
+            <h3 className='text-3xl md:text-4xl font-serif mb-5'>Channelle's Ministry</h3>
+            <p className='max-w-md text-gray-300 leading-7'>
+              Raising surrendered, spirit-led people to live in faith,
+              lead with wisdom and carry purpose wherever God sends them.
             </p>
           </motion.div>
 
@@ -37,6 +38,16 @@ const Footer = () => {
               <li>
                 <a href='/about' className='hover:text-white'>
                   About
+                </a>
+              </li>
+              <li>
+                <a href='/chayil-daughters' className='hover:text-white'>
+                  Chayil Daughters
+                </a>
+              </li>
+              <li>
+                <a href='/courses' className='hover:text-white'>
+                  Courses &amp; Mentorship
                 </a>
               </li>
               <li>

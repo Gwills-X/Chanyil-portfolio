@@ -23,15 +23,16 @@ const ministryAreas = [
 const MinistryFocus = () => {
   return (
     <section className='py-28 px-6 bg-white'>
-      <div className='max-w-6xl mx-auto text-center mb-16'>
+      <div className='max-w-6xl mx-auto grid md:grid-cols-[.65fr_1.35fr] gap-10 items-end mb-14'>
         <motion.h2
           initial='initial'
           whileInView='animate'
           viewport={{ once: true }}
           variants={fadeUp}
           transition={{ duration: 0.7 }}
-          className='text-3xl md:text-4xl font-serif'>
-          Ministry Focus
+          className='text-4xl md:text-6xl font-serif'>
+          <span className='hero-eyebrow block mb-4'>THE ASSIGNMENT</span>
+          Called.<br /><em className='text-[#702C42]'>Equipped. Sent.</em>
         </motion.h2>
 
         <motion.p
@@ -40,14 +41,13 @@ const MinistryFocus = () => {
           viewport={{ once: true }}
           variants={fadeUp}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className='text-lg text-gray-600 mt-6 max-w-3xl mx-auto'>
-          Through worship, mentorship, and prayer, Channelle is committed to
-          helping women grow in faith, deepen their relationship with God, and
-          walk boldly in their calling.
+          className='text-lg text-gray-600 max-w-2xl md:justify-self-end'>
+          This is more than ministry—it is a movement of surrendered hearts,
+          sharpened leaders and women carrying Kingdom purpose into every room.
         </motion.p>
       </div>
 
-      <div className='max-w-6xl mx-auto grid md:grid-cols-3 gap-12'>
+      <div className='max-w-6xl mx-auto border-y border-[#101A32]/10 grid md:grid-cols-3'>
         {ministryAreas.map((area, index) => (
           <motion.div
             key={index}
@@ -56,7 +56,10 @@ const MinistryFocus = () => {
             viewport={{ once: true }}
             variants={fadeUp}
             transition={{ duration: 0.7 }}
-            className='p-8 border border-gray-200 rounded-lg hover:shadow-md transition'>
+            className='px-7 py-10 md:border-r md:last:border-r-0 border-[#101A32]/10 hover:bg-[#F8EDEF]/50 transition'>
+            <span className='text-xs font-black tracking-[0.18em] text-[#C5A15B]'>
+              0{index + 1}
+            </span>
             <h3 className='text-2xl font-serif mb-4'>{area.title}</h3>
 
             <p className='text-gray-700 leading-relaxed'>{area.text}</p>

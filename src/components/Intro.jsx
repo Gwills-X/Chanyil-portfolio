@@ -2,25 +2,32 @@ import { motion } from "framer-motion";
 
 const Intro = () => {
   return (
-    <section className='py-20 px-6 bg-white'>
+    <section className='py-24 px-6 bg-white'>
       <motion.div
-        className='max-w-4xl mx-auto text-center md:text-left space-y-6'
+        className='max-w-6xl mx-auto grid md:grid-cols-[.72fr_1.28fr] gap-10 md:gap-16 items-start'
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}>
         {/* Headline */}
-        <motion.h2
-          className='text-3xl md:text-4xl font-serif font-semibold'
+        <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}>
-          Meet Channelle Chayil
-        </motion.h2>
+          <span className='hero-eyebrow'>MEET THE WOMAN</span>
+          <motion.h2
+          className='mt-5 text-4xl md:text-6xl leading-[.96] font-serif font-semibold text-[#101A32]'
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}>
+            Meet Channelle
+            <em className='block text-[#702C42]'>Chayil.</em>
+          </motion.h2>
+        </motion.div>
 
-        {/* Paragraph 1 */}
+        <div className='space-y-6'>
         <motion.p
-          className='text-lg md:text-xl text-gray-700 leading-relaxed'
+          className='text-xl md:text-2xl leading-9 text-[#252525]'
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}>
@@ -30,9 +37,8 @@ const Intro = () => {
           prayer, spiritual growth, leadership, and kingdom impact
         </motion.p>
 
-        {/* Paragraph 2 */}
         <motion.p
-          className='text-lg md:text-xl text-gray-700 leading-relaxed'
+          className='text-lg leading-8 text-gray-700 border-l border-[#C5A15B] pl-6'
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.6, duration: 0.6 }}>
@@ -42,6 +48,7 @@ const Intro = () => {
           restoring the overlooked and vulnerable —bringing hope, healing, and
           the light of Christ to those in need.
         </motion.p>
+        </div>
       </motion.div>
     </section>
   );
