@@ -3,8 +3,8 @@ import profilePic from "../images/WhatsApp Image 2026-03-01 at 8.34.09 AM.jpeg";
 
 const Hero = () => {
   return (
-    <section className='relative bg-gray-50 pt-10'>
-      <div className='max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 py-24 px-6'>
+    <section className='home-hero relative overflow-hidden pt-28 md:pt-32'>
+      <div className='max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 lg:gap-16 py-16 md:py-24 px-6 lg:px-8'>
         {/* Left Side: Text */}
         <motion.div
           className='flex-1'

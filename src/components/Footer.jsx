@@ -4,8 +4,8 @@ import myLogo from "../images/GW-Teck_Solution-logo-transparent-removebg-preview
 
 const Footer = () => {
   return (
-    <footer className='bg-black text-white' id='contact'>
-      <div className='max-w-7xl mx-auto px-6 pt-10'>
+    <footer className='site-footer bg-black text-white' id='contact'>
+      <div className='max-w-7xl mx-auto px-6 pt-16'>
         {/* Top Section */}
         <div className='grid grid-cols-1 md:grid-cols-3 gap-14'>
           {/* Brand */}
@@ -40,13 +40,13 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href='/missions' className='hover:text-white'>
+                <a href='/missionstrip' className='hover:text-white'>
                   Mission
                 </a>
               </li>
               <li>
-                <a href='/media' className='hover:text-white'>
-                  Media Resources
+                <a href='/testimonials' className='hover:text-white'>
+                  Testimonials
                 </a>
               </li>
             </ul>
@@ -106,8 +106,8 @@ const Footer = () => {
             <p className='text-gray-400 text-[10px]'>
               Powered by <strong>GW-Teck Solutions</strong> | Contact:
               {"+2348066168225"} |{" "}
-              <a href='godswilleguavoen@gmail.com' className='underline'>
-                Email Me
+              <a href='mailto:godswilleguavoen@gmail.com' className='underline'>
+                Email
               </a>
             </p>
           </div>

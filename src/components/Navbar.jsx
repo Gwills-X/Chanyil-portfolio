@@ -32,9 +32,11 @@ const Navbar = () => {
 
   /* Prevent body scroll when menu open */
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "auto";
+    document.body.classList.toggle("menu-open", menuOpen);
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.classList.remove("menu-open");
+      document.body.style.overflow = "";
     };
   }, [menuOpen]);
 
@@ -56,27 +58,26 @@ const Navbar = () => {
     fixed top-0 left-0 w-full z-50 transition-all duration-300
     ${
       isMobile
-        ? "bg-white text-black shadow-sm"
+        ? "nav-shell-mobile"
         : isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm text-black py-2"
+          ? "nav-shell-scrolled"
           : isDarkHeroPage
-            ? "bg-transparent text-white pt-5"
-            : "  text-black pt-5"
+            ? "nav-shell-dark"
+            : "nav-shell-light"
     }
   `;
 
   return (
     <nav className={navbarClasses}>
-      <div className='max-w-7xl mx-auto px-6 py-4 flex items-center justify-between'>
+      <div className='nav-inner max-w-7xl mx-auto px-5 lg:px-8 py-3 lg:py-4 flex items-center justify-between'>
         {/* Logo */}
         <div className='flex items-center'>
           <img
             src={logo}
             alt='Logo'
-            className='w-50 relative z-10 max-md:w-35 transition-transform duration-300'
+            className='nav-logo w-44 relative z-10 max-md:w-36 transition-transform duration-300'
             style={{
-              // White logo at the top of dark hero pages, dark/inverted otherwise
-              filter: showWhiteText ? "brightness(0) invert(1)" : "invert(1)",
+              filter: showWhiteText ? "brightness(0) invert(1)" : "none",
             }}
           />
         </div>
@@ -97,8 +98,8 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden fixed inset-0 bg-white transform transition-transform duration-500 ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
+        className={`mobile-menu-panel fixed inset-0 bg-white transform transition-transform duration-500 ${
+          menuOpen ? "menu-open" : ""
         }`}>
         <ul className='flex flex-col items-start mt-20 ml-8 gap-6 text-lg text-black'>
           {navLinks(closeMenu)}

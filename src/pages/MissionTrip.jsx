@@ -136,13 +136,14 @@ export default function MissionTrip() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}>
           <div className='relative aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black ring-1 ring-white/10'>
-            <iframe
+            <video
               src={missionsVideo}
+              controls
+              playsInline
+              preload='metadata'
               title='Chayil Mission 2026 Highlights'
-              frameBorder='0'
-              allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-              allowFullScreen
-              className='w-full h-full object-cover'></iframe>
+              className='w-full h-full object-cover'
+            />
           </div>
         </motion.div>
       </section>
