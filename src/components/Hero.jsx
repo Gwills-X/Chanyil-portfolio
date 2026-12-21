@@ -11,9 +11,7 @@ const Hero = () => {
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}>
-          <span className='hero-eyebrow'>
-            WORSHIP · LEADERSHIP · PURPOSE
-          </span>
+          <span className='hero-eyebrow'>WORSHIP · LEADERSHIP · PURPOSE</span>
           <h1 className='text-5xl md:text-5xl font-serif font-bold mb-6'>
             Channelle Chayil Aderinto
           </h1>
@@ -34,17 +32,7 @@ const Hero = () => {
 
           {/* Buttons */}
           <div className='flex flex-col sm:flex-row gap-4'>
-            <a
-              href='https://docs.google.com/forms/d/e/1FAIpQLSfkJPwKHWD8LKWUi46auwcdL-3c5_3CLrHcvxiKdRDkxw2AZw/viewform'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='premium-primary text-center'>
-              Submit Your Prayer Request
-            </a>
-
-            <a
-              href='/courses'
-              className='premium-secondary text-center'>
+            <a href='/courses' className='premium-secondary text-center'>
               View Courses
             </a>
 

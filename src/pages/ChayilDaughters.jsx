@@ -327,8 +327,8 @@ const ChayilDaughters = () => {
         <div className='mx-auto max-w-7xl overflow-hidden rounded-[1.25rem_5.5rem_1.25rem_5.5rem] bg-[#101A32] text-white'>
           <div className='grid lg:grid-cols-[.86fr_1.14fr]'>
             <div className='relative flex flex-col justify-between overflow-hidden px-7 py-12 md:px-12 lg:min-h-[620px] lg:px-16 lg:py-16'>
-              <div className='absolute -right-20 -top-20 h-72 w-72 rounded-full border border-[#C5A15B]/25' />
-              <div className='absolute -bottom-24 right-14 h-52 w-52 rounded-full border border-[#702C42]/70' />
+              <div className='absolute -right-20 -top-20 h-45 w-45 rounded-full border border-[#C5A15B]/25' />
+              <div className='absolute -bottom-24 right-14 h-30 w-30 rounded-full border border-[#702C42]/70' />
               <div className='relative z-10'>
                 <span className='text-xs font-black uppercase tracking-[0.18em] text-[#C5A15B]'>
                   Faith with feet
@@ -493,8 +493,8 @@ const ChayilDaughters = () => {
           </div>
 
           <div className='relative flex min-h-[280px] items-center justify-center overflow-hidden bg-[#101A32] px-7 py-12'>
-            <div className='absolute -right-16 -top-16 h-48 w-48 rounded-full border border-[#C5A15B]/30' />
-            <div className='absolute -bottom-20 -left-10 hidden h-44 w-44 rounded-full border border-[#702C42]/70 md:block' />
+            <div className='absolute -right-16 -top-16 h-35 w-35 rounded-full border border-[#C5A15B]/30' />
+            <div className='absolute -bottom-20 -left-10 hidden h-28 w-28 rounded-full border border-[#702C42]/70 md:block' />
             <div className='relative z-10 text-center'>
               <FaWhatsapp className='mx-auto text-5xl text-[#C5A15B]' />
               <p className='mt-5 text-xs font-black uppercase tracking-[0.18em] text-white/55'>

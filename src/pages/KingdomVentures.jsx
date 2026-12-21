@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import chayilLogo from "../images/chayil_logo.png"; // Use your transparent version
+import chayilLogo from "../images/image.png"; // Use your transparent version
 
 const ChayilKingdomGlobal = () => {
   return (
@@ -13,7 +13,7 @@ const ChayilKingdomGlobal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className='max-w-xl'>
-            <div className='mb-8 w-44'>
+            <div className='mb-8 w-50'>
               <img
                 src={chayilLogo}
                 alt='Chayil Kingdom Impact'
@@ -65,10 +65,16 @@ const ChayilKingdomGlobal = () => {
                   ["02", "People", "Lives empowered"],
                   ["03", "Legacy", "Impact sustained"],
                 ].map(([number, title, text]) => (
-                  <div key={number} className='border-b border-white/10 py-6 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0'>
-                    <span className='text-xs font-black tracking-[0.16em] text-[#C5A15B]'>{number}</span>
+                  <div
+                    key={number}
+                    className='border-b border-white/10 py-6 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0'>
+                    <span className='text-xs font-black tracking-[0.16em] text-[#C5A15B]'>
+                      {number}
+                    </span>
                     <h3 className='mt-3 font-serif text-2xl'>{title}</h3>
-                    <p className='mt-2 text-xs leading-6 text-white/58'>{text}</p>
+                    <p className='mt-2 text-xs leading-6 text-white/58'>
+                      {text}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -115,8 +121,12 @@ const ChayilKingdomGlobal = () => {
                   ["02", "Multiply", "with purpose"],
                   ["03", "Advance", "the Kingdom"],
                 ].map(([number, title, text]) => (
-                  <div key={number} className='grid grid-cols-[52px_1fr] items-center border-b border-[#101A32]/10 py-6 last:border-b-0'>
-                    <span className='text-xs font-black tracking-[0.16em] text-[#C5A15B]'>{number}</span>
+                  <div
+                    key={number}
+                    className='grid grid-cols-[52px_1fr] items-center border-b border-[#101A32]/10 py-6 last:border-b-0'>
+                    <span className='text-xs font-black tracking-[0.16em] text-[#C5A15B]'>
+                      {number}
+                    </span>
                     <p className='font-serif text-2xl text-[#101A32]'>
                       {title} <em className='text-[#702C42]'>{text}</em>
                     </p>
@@ -125,7 +135,8 @@ const ChayilKingdomGlobal = () => {
               </div>
               <p className='mt-7 text-sm italic leading-7 text-[#667085]'>
                 A portion of all ventures directly supports Chayil Kingdom
-                Impact initiatives—ensuring enterprise and mission move together.
+                Impact initiatives—ensuring enterprise and mission move
+                together.
               </p>
               <div className='mt-8 inline-flex border-b-2 border-[#C5A15B] pb-2 text-sm font-black uppercase tracking-[0.16em] text-[#101A32]'>
                 Coming soon
