@@ -4,6 +4,10 @@ import overview from "../assets/media/chayil-global/valuejet-overview.jpeg";
 import page69 from "../assets/media/chayil-global/valuejet-page-69.jpeg";
 import page70 from "../assets/media/chayil-global/valuejet-page-70.jpeg";
 
+// Complete ValueJet Q4 2026 Magazine
+const magazinePdf =
+  "https://drive.google.com/file/d/1NxvN6UAzRYHjpsxvrZd34KBuQS-hpe_i/view";
+
 const magazineImages = [
   {
     src: page69,
@@ -115,6 +119,22 @@ const ChayilMagazineFeature = () => {
               mentorship, empowerment initiatives and sustainable opportunities
               being built through Chayil Global.
             </p>
+
+            {/* Read Full Magazine Button */}
+            <motion.a
+              href={magazinePdf}
+              target='_blank'
+              rel='noopener noreferrer'
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.98 }}
+              className='mt-9 inline-flex w-fit items-center justify-center gap-3 rounded-full bg-[#702C42] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#702C42]/15 transition-colors duration-300 hover:bg-[#542031]'>
+              <span>Read the Full Magazine</span>
+              <span aria-hidden='true'>↗</span>
+            </motion.a>
+
+            <p className='mt-3 text-xs text-[#8B8B8B]'>
+              Opens the complete ValueJet Q4 2026 publication.
+            </p>
           </div>
 
           <a
@@ -165,7 +185,10 @@ const ChayilMagazineFeature = () => {
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.15,
+                }}
                 className='group overflow-hidden rounded-xl border border-[#E9E3DC] bg-white p-3 shadow-sm'>
                 <div className='overflow-hidden bg-[#F4F1EC]'>
                   <img
@@ -187,6 +210,18 @@ const ChayilMagazineFeature = () => {
                 </div>
               </motion.a>
             ))}
+          </div>
+
+          {/* Read Full Magazine - Secondary CTA */}
+          <div className='mt-10 text-center'>
+            <a
+              href={magazinePdf}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center gap-3 rounded-full border border-[#702C42] px-7 py-3.5 text-sm font-semibold text-[#702C42] transition-all duration-300 hover:bg-[#702C42] hover:text-white'>
+              Explore the Complete Publication
+              <span aria-hidden='true'>↗</span>
+            </a>
           </div>
         </motion.div>
 

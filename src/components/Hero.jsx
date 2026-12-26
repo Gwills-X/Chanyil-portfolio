@@ -32,14 +32,13 @@ const Hero = () => {
 
           {/* Buttons */}
           <div className='flex flex-col sm:flex-row gap-4'>
-            <a href='/courses' className='premium-secondary text-center'>
-              View Courses
-            </a>
-
             <a
               href='/chayil-daughters'
               className='premium-burgundy text-center'>
               Join the Community
+            </a>
+            <a href='/courses' className='premium-secondary text-center'>
+              View Courses
             </a>
           </div>
         </motion.div>
