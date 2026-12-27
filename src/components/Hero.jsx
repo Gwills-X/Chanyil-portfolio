@@ -13,7 +13,7 @@ const Hero = () => {
           transition={{ duration: 0.8 }}>
           <span className='hero-eyebrow'>WORSHIP · LEADERSHIP · PURPOSE</span>
           <h1 className='text-5xl md:text-5xl font-serif font-bold mb-6'>
-            Channelle Chayil Aderinto
+            Channelle Chayil
           </h1>
 
           <p className='text-xl md:text-2xl mb-4'>
@@ -22,12 +22,12 @@ const Hero = () => {
           </p>
 
           <p className='text-lg md:text-xl mb-6'>
-            Channelle Chayil Aderinto is a worshipping evangelist, an apostolic
-            kingdom builder, and an award-winning leader, passionately guiding
-            people into deeper intimacy with God. She empowers others to walk in
-            faith, obedience, and purpose, offering prophetic insight and
-            practical wisdom to transform lives, build legacy, and advance
-            kingdom impact globally.
+            Channelle Chayil is a worshipping evangelist, an apostolic kingdom
+            builder, and an award-winning leader, passionately guiding people
+            into deeper intimacy with God. She empowers others to walk in faith,
+            obedience, and purpose, offering prophetic insight and practical
+            wisdom to transform lives, build legacy, and advance kingdom impact
+            globally.
           </p>
 
           {/* Buttons */}

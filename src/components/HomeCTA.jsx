@@ -21,35 +21,35 @@ const HomeCTA = () => {
           <span className='text-xs font-black uppercase tracking-[0.18em] text-[#C5A15B]'>
             YOUR NEXT STEP
           </span>
-        <motion.h2
-          className='mt-5 text-4xl md:text-6xl font-serif font-semibold leading-[.96]'
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}>
-          Step into what God is doing.
-        </motion.h2>
+          <motion.h2
+            className='mt-5 text-4xl md:text-6xl font-serif font-semibold leading-[.96]'
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}>
+            Step into what God is doing.
+          </motion.h2>
 
-        <motion.p
-          className='mt-6 max-w-xl text-lg md:text-xl leading-8 text-white/85'
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}>
-          Whether you want to be inspired through worship and music, explore
-          mentorship, or invite Channelle to speak, take the next step to engage
-          with her ministry today.
-        </motion.p>
+          <motion.p
+            className='mt-6 max-w-xl text-lg md:text-xl leading-8 text-white/85'
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}>
+            Whether you want to be inspired through worship and music, explore
+            mentorship, or invite Channelle to speak, take the next step to
+            engage with her ministry today.
+          </motion.p>
 
-        <motion.div
-          className='flex flex-col sm:flex-row justify-center gap-6 mt-8'
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}>
-          <Link
-            to='/chayil-daughters'
-            className='premium-primary border-white bg-white text-[#101A32]'>
-            Join the Community
-          </Link>
-        </motion.div>
+          <motion.div
+            className='flex flex-col sm:flex-row justify-center gap-6 mt-8'
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6 }}>
+            <Link
+              to='/chayil-daughters'
+              className='premium-primary border-white bg-black text-[#101A32]'>
+              Join the Community
+            </Link>
+          </motion.div>
         </div>
       </motion.div>
     </section>

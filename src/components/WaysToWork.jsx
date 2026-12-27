@@ -10,8 +10,8 @@ const services = [
     title: "Sacred Prayer",
     description:
       "Short prayer sessions for encouragement, support, and spiritual strengthening during important moments or challenging seasons.",
-    button: "Reserve a Prayer Call",
-    link: "https://calendly.com/channellechayil/prayer-call",
+    // button: "Reserve a Prayer Call",
+    // link: "https://calendly.com/channellechayil/prayer-call",
   },
   {
     title: "Rise & Lead",
@@ -66,13 +66,15 @@ const WaysToWork = () => {
                 {service.description}
               </p>
 
-              <a
-                href={service.link}
-                target={service.link.startsWith("http") ? "_blank" : "_self"}
-                rel='noopener noreferrer'
-                className='premium-primary mt-2'>
-                {service.button}
-              </a>
+              {service.link && (
+                <a
+                  href={service.link}
+                  target={service.link.startsWith("http") ? "_blank" : "_self"}
+                  rel='noopener noreferrer'
+                  className='premium-primary mt-2'>
+                  {service.button}
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
