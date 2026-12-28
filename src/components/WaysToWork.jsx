@@ -6,13 +6,13 @@ const fadeUp = {
 };
 
 const services = [
-  {
-    title: "Sacred Prayer",
-    description:
-      "Short prayer sessions for encouragement, support, and spiritual strengthening during important moments or challenging seasons.",
-    // button: "Reserve a Prayer Call",
-    // link: "https://calendly.com/channellechayil/prayer-call",
-  },
+  // {
+  //   title: "Sacred Prayer",
+  //   description:
+  //     "Short prayer sessions for encouragement, support, and spiritual strengthening during important moments or challenging seasons.",
+  //   // button: "Reserve a Prayer Call",
+  //   // link: "https://calendly.com/channellechayil/prayer-call",
+  // },
   {
     title: "Rise & Lead",
     description:

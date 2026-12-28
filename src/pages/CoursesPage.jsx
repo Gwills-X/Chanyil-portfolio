@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import profile from "../images/WhatsApp Image 2026-03-10 at 11.52.35 AM.jpeg";
 import CoursesFAQ from "../components/Courses/CoursesFaq";
+
 import schoolOfLeadership from "../videos/Chayil School of leadership.mp4";
 import mothers from "../videos/mothers.mp4";
 import Restoration from "../videos/Restoration.mp4";
@@ -10,6 +12,7 @@ import Esther from "../videos/eschet video.mov";
 import chayilMinistryPresence from "../videos/chayilministrypresence.mp4";
 import shepherdcareblueprint from "../videos/shepherdcareblueprint.mp4";
 import chayilMentorship from "../videos/Chayil Daughter Mentorship (1).mp4";
+import glowUp from "../videos/glowup.mp4";
 
 const courses = [
   {
@@ -17,7 +20,7 @@ const courses = [
     items: [
       {
         title: "The Eshet Chayil Formation School",
-        duration: " 8 weeks",
+        duration: "8 weeks",
         format: "Weekly Live Zoom Sessions + Bi-Weekly One-to-One’s",
         price: "£150",
         desc: "A transformational journey equipping women to become Proverbs 31 women—formed as the Bride of Christ, refined in character, and prepared to walk in purpose, leadership, and Kingdom alignment.",
@@ -27,16 +30,15 @@ const courses = [
       },
       {
         title: "School of Leadership",
-        duration: "12 Weeks",
+        duration: "8 Weeks",
         format:
           "Bi-Weekly Classes + Weekly One-to-One Zoom Sessions (30 Minutes)",
-        price: "£200",
+        price: "£150",
         desc: "A transformational programme for women called to lead from intimacy with Christ, rooted in love and established in wisdom, faith and obedience.",
         link: "https://docs.google.com/forms/d/e/1FAIpQLSfGWWbHqYWpoHRIHUhJkUIkbR2e98UY59LOwDmSD5m2E_Prag/viewform",
         cta: "Join the School of Leadership",
         video: schoolOfLeadership,
       },
-
       {
         title: "Shepherd’s Care Systems Blueprint",
         duration: "45 Minute Live Zoom Class",
@@ -47,7 +49,6 @@ const courses = [
         cta: "Access the Blueprint",
         video: shepherdcareblueprint,
       },
-
       {
         title: "Chayil Ministry Presence Course",
         duration: "6 Weeks",
@@ -74,18 +75,16 @@ const courses = [
         cta: "Apply for Mentorship",
         video: chayilMentorship,
       },
-
       {
         title: "Strong Mothers Mentorship",
         duration: "8 Weeks",
         format: "Weekly One-to-One Zoom Sessions (45 Minutes)",
         price: "£150",
         desc: "A mentorship programme for single mothers seeking healing, spiritual guidance and strength.",
-        link: "https://docs.google.com/forms/d/e/1FAIpQLSduvpX9s_iXRKBxndjsQOdbs20ByhFTmUd0cRFWaU1jZJ_1gg/viewform",
+        link: "https://docs.google.com/forms/d/e/1FAIpQLSduvpX9s_iXRKBxndjsQOdbs20ByhFTmUd0cRFWaU1jZ_1gg/viewform",
         cta: "Begin Your Journey",
         video: mothers,
       },
-
       {
         title: "Restoration & Purpose Coaching",
         duration: "8 Weeks",
@@ -111,7 +110,7 @@ const courses = [
         desc: "A powerful transformation programme helping women rebuild confidence, identity and life direction.",
         link: "https://docs.google.com/forms/d/e/1FAIpQLSc5cmhknE50wNWxQVW_76Bz95zE32UxgtpT-DzCC_kH2ZFvDw/viewform",
         cta: "Register For The Bootcamp",
-        video: "/videos/glowup.mp4",
+        video: glowUp,
       },
     ],
   },
@@ -129,7 +128,6 @@ const courses = [
         cta: "Book a Consulting Session",
         video: "/videos/consulting.mp4",
       },
-
       {
         title: "Brand & Create – Beginner MasterClass",
         duration: "2 Hour Live Zoom Session",
@@ -147,6 +145,38 @@ const courses = [
 const CoursesPage = () => {
   const [activeVideo, setActiveVideo] = useState(null);
 
+  // Lock background scrolling while the modal is open.
+  useEffect(() => {
+    if (!activeVideo) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = "hidden";
+
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setActiveVideo(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeVideo]);
+
   return (
     <main className='courses-page bg-white'>
       {/* HERO */}
@@ -157,7 +187,10 @@ const CoursesPage = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             className='space-y-6'>
-            <span className='hero-eyebrow'>FORMATION · LEADERSHIP · PURPOSE</span>
+            <span className='hero-eyebrow'>
+              FORMATION · LEADERSHIP · PURPOSE
+            </span>
+
             <h1 className='text-5xl leading-[.94] md:text-7xl font-serif font-semibold text-[#101A32]'>
               Grow into who
               <em className='block text-[#702C42]'>you are becoming.</em>
@@ -169,7 +202,8 @@ const CoursesPage = () => {
             </p>
 
             <p className='border-l-2 border-[#C5A15B] pl-5 font-serif italic text-[#702C42]'>
-              “As iron sharpens iron, so one person sharpens another.” — Proverbs 27:17
+              “As iron sharpens iron, so one person sharpens another.” —
+              Proverbs 27:17
             </p>
           </motion.div>
 
@@ -184,8 +218,10 @@ const CoursesPage = () => {
                   alt='Chayil Courses'
                   className='h-full w-full object-cover object-center'
                 />
+
                 <div className='absolute inset-0 bg-gradient-to-t from-[#101A32]/25 via-transparent to-transparent' />
               </div>
+
               <div className='absolute bottom-8 left-0 max-w-[210px] border-l-2 border-[#C5A15B] bg-white px-5 py-4 shadow-[0_18px_45px_rgba(16,26,50,.12)]'>
                 <p className='text-xs font-black uppercase tracking-[0.16em] text-[#702C42]'>
                   Faith · Focus · Formation
@@ -206,10 +242,12 @@ const CoursesPage = () => {
                   <span className='text-xs font-black uppercase tracking-[0.18em] text-[#702C42]'>
                     0{index + 1} / Collection
                   </span>
+
                   <h2 className='mt-4 text-4xl leading-[.96] text-[#101A32] md:text-6xl font-serif'>
                     {section.category}
                   </h2>
                 </div>
+
                 <p className='max-w-xl text-base leading-7 text-[#667085] md:justify-self-end'>
                   Designed for intentional growth, practical formation and
                   Kingdom-minded results.
@@ -222,26 +260,35 @@ const CoursesPage = () => {
                     key={i}
                     whileHover={{ y: -6 }}
                     className={`group flex min-h-[440px] flex-col border border-[#101A32]/10 bg-white px-7 py-8 shadow-[0_16px_42px_rgba(16,26,50,.07)] transition hover:shadow-[0_26px_64px_rgba(16,26,50,.12)] ${
-                      i === 0 ? "lg:-translate-y-4" : i === 1 ? "lg:translate-y-4" : ""
-                    }`}
-                  >
+                      i === 0
+                        ? "lg:-translate-y-4"
+                        : i === 1
+                          ? "lg:translate-y-4"
+                          : ""
+                    }`}>
                     <div className='mb-8 flex items-center justify-between'>
                       <span className='text-xs font-black tracking-[0.16em] text-[#C5A15B]'>
                         0{i + 1}
                       </span>
+
                       <span className='border-l-2 border-[#702C42] pl-3 text-xs font-black uppercase tracking-[0.12em] text-[#702C42]'>
                         {course.price}
                       </span>
                     </div>
+
                     <h3 className='text-2xl leading-tight font-serif text-[#101A32]'>
                       {course.title}
                     </h3>
 
-                    <p className='mt-4 text-sm leading-7 text-[#667085]'>{course.desc}</p>
+                    <p className='mt-4 text-sm leading-7 text-[#667085]'>
+                      {course.desc}
+                    </p>
 
                     <div className='mt-6 grid gap-3 border-y border-[#101A32]/10 py-5 text-sm'>
                       <p className='text-[#667085]'>
-                        <strong className='mr-2 text-[#101A32]'>Duration</strong>
+                        <strong className='mr-2 text-[#101A32]'>
+                          Duration
+                        </strong>
                         {course.duration}
                       </p>
 
@@ -252,23 +299,22 @@ const CoursesPage = () => {
                     </div>
 
                     <div className='mt-auto pt-6'>
+                      {/* WATCH VIDEO */}
+                      {course.video && (
+                        <button
+                          onClick={() => setActiveVideo(course.video)}
+                          className='mb-3 w-full border border-[#101A32]/12 bg-[#F8EDEF] px-5 py-3 text-sm font-black text-[#702C42] transition hover:bg-[#101A32] hover:text-white'>
+                          ▶ Watch Preview
+                        </button>
+                      )}
 
-                    {/* WATCH VIDEO */}
-                    {course.video && (
-                      <button
-                        onClick={() => setActiveVideo(course.video)}
-                        className='mb-3 w-full border border-[#101A32]/12 bg-[#F8EDEF] px-5 py-3 text-sm font-black text-[#702C42] transition hover:bg-[#101A32] hover:text-white'>
-                        ▶ Watch Preview
-                      </button>
-                    )}
-
-                    <a
-                      href={course.link}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='premium-primary w-full'>
-                      {course.cta}
-                    </a>
+                      <a
+                        href={course.link}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='premium-primary w-full'>
+                        {course.cta}
+                      </a>
                     </div>
                   </motion.div>
                 ))}
@@ -278,32 +324,39 @@ const CoursesPage = () => {
         </div>
       </section>
 
+      {/* FAQ */}
       <CoursesFAQ />
 
-      {/* VIDEO MODAL */}
-      {activeVideo && (
-        <div className='fixed inset-0 z-50 flex items-center justify-center bg-[#101A32]/92 px-4 backdrop-blur-md'>
-          <div className='relative flex w-full items-center justify-center'>
-            {/* Close Button */}
+      {/* FULLSCREEN VIDEO MODAL */}
+      {activeVideo &&
+        createPortal(
+          <div
+            className='fixed inset-0 z-[999999] flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#101A32]/95 px-4 py-6 backdrop-blur-md'
+            onClick={() => setActiveVideo(null)}>
+            {/* CLOSE BUTTON */}
             <button
               onClick={() => setActiveVideo(null)}
               aria-label='Close course preview'
-              className='absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white text-[#101A32] text-xl shadow-lg transition hover:rotate-90'>
+              className='fixed right-5 top-5 z-[1000000] flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white text-2xl text-[#101A32] shadow-xl transition-all duration-300 hover:rotate-90 hover:bg-[#C5A15B] hover:text-white'>
               ✕
             </button>
 
-            {/* Video Wrapper */}
-            <div className='w-full max-w-sm md:max-w-md lg:max-w-lg'>
+            {/* VIDEO */}
+            <div
+              className='flex h-full w-full items-center justify-center'
+              onClick={(e) => e.stopPropagation()}>
               <video
+                key={activeVideo}
                 src={activeVideo}
                 controls
                 autoPlay
-                className='w-full h-auto max-h-[80vh] rounded-2xl shadow-2xl object-contain'
+                playsInline
+                className='block h-auto w-auto max-h-[calc(100dvh-48px)] max-w-[calc(100vw-32px)] rounded-2xl object-contain shadow-2xl'
               />
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </main>
   );
 };
