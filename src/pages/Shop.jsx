@@ -118,8 +118,7 @@ const Shop = () => {
               key={index}
               className={`grid items-center gap-10 lg:grid-cols-[.82fr_1.18fr] lg:gap-16 ${
                 index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
-              }`}
-            >
+              }`}>
               {/* SINGLE BOOK IMAGE */}
               <motion.div
                 initial='initial'
@@ -168,39 +167,6 @@ const Shop = () => {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* PERSONAL NOTE */}
-      <section className='px-6 py-20 md:py-24'>
-        <motion.div
-          initial='initial'
-          whileInView='animate'
-          viewport={{ once: true }}
-          variants={fadeUp}
-          transition={{ duration: 0.7 }}
-          className='mx-auto grid max-w-7xl overflow-hidden rounded-[1.25rem_5rem_1.25rem_5rem] bg-[#F8EDEF] lg:grid-cols-[.72fr_1.28fr]'>
-          <div className='flex flex-col justify-center bg-[#101A32] px-7 py-12 text-white md:px-12'>
-            <span className='text-xs font-black uppercase tracking-[0.18em] text-[#C5A15B]'>
-              From Channelle
-            </span>
-            <h2 className='mt-4 text-4xl leading-[.98] md:text-5xl font-serif'>
-              A personal
-              <em className='block text-[#C5A15B]'>note.</em>
-            </h2>
-          </div>
-          <div className='grid gap-6 px-7 py-12 md:px-12 md:py-16'>
-            <div className='space-y-6 text-lg text-[#667085] leading-8 font-serif italic'>
-            <p>
-              "Many of these resources were first written in private moments
-              with God — through prayer, surrender, and obedience."
-            </p>
-            <p>
-              "They are not simply teachings, but tools that have helped shape
-              my own journey of healing, leadership, motherhood, and faith."
-            </p>
-            </div>
-          </div>
-        </motion.div>
       </section>
 
       {/* COMMUNITY CTA */}
