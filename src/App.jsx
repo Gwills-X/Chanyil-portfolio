@@ -16,6 +16,8 @@ import Proverbs31Land from "./pages/KingdomVentures";
 import ScrollToTop from "./components/ScrollToTop";
 import Shop from "./pages/Shop";
 import MissionTrip from "./pages/MissionTrip";
+import Feeds from "./pages/Feeds";
+
 const App = () => {
   const isLocalPreview =
     window.location.hostname === "localhost" ||
@@ -35,10 +37,11 @@ const App = () => {
             <Route path='/chayil-daughters' element={<ChayilDaughters />} />
             <Route path='/courses' element={<CoursesPage />} />
             <Route path='/testimonials' element={<Testimonials />} />
-            <Route path='/missionstrip' element={<MissionTrip />} />
+            <Route path='/missions' element={<MissionTrip />} />
             <Route path='/kingdom-ventures' element={<Proverbs31Land />} />
             <Route path='/shop' element={<Shop />} />
             <Route path='/invite' element={<Speaking />} />
+            <Route path='/feeds' element={<Feeds />} />
 
             <Route path='*' element={<NotFound />} />
           </Routes>

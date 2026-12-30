@@ -54,7 +54,7 @@ const Navbar = () => {
   const isScrolled = scrollPoint > 50;
 
   // List of paths that have dark hero backgrounds and need white text at the top
-  const darkHeroPaths = ["/missionstrip"];
+  const darkHeroPaths = ["/missions", "/feeds"];
   const isDarkHeroPage = darkHeroPaths.includes(pathname);
 
   // Show transparent with white text only if it's desktop, not scrolled, AND on a dark hero page
@@ -144,9 +144,10 @@ const navLinks = (closeMenu) => (
       label='Kingdom Ventures'
       closeMenu={closeMenu}
     />
-    <NavItem to='/missionstrip' label='Mission Trip' closeMenu={closeMenu} />
+    <NavItem to='/missions' label='Missions' closeMenu={closeMenu} />
     <NavItem to='/shop' label='Shop' closeMenu={closeMenu} />
     <NavItem to='/testimonials' label='Testimonials' closeMenu={closeMenu} />
+    <NavItem to='/feeds' label='Feeds' closeMenu={closeMenu} />
   </>
 );
 
