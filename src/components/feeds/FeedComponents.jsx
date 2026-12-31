@@ -16,23 +16,12 @@ const platformDetails = {
     color: "text-blue-600",
     background: "bg-blue-50",
   },
-  instagram: {
-    name: "Instagram",
-    icon: FaInstagram,
-    color: "text-pink-600",
-    background: "bg-pink-50",
-  },
+
   youtube: {
     name: "YouTube",
     icon: FaYoutube,
     color: "text-red-600",
     background: "bg-red-50",
-  },
-  tiktok: {
-    name: "TikTok",
-    icon: FaTiktok,
-    color: "text-neutral-900",
-    background: "bg-neutral-100",
   },
 };
 
@@ -104,7 +93,9 @@ export const FeedCard = ({ post }) => {
 
         {/* Platform icon */}
         <div
-          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md ${platform?.color || "text-neutral-700"}`}>
+          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md ${
+            platform?.color || "text-neutral-700"
+          }`}>
           <PlatformIcon size={17} />
         </div>
       </div>
@@ -122,7 +113,7 @@ export const FeedCard = ({ post }) => {
 
           <div className='min-w-0'>
             <p className='truncate text-sm font-bold text-neutral-900'>
-              {post.title || "Channelle Chayil"}
+              {post.author || "Channelle Chayil"}
             </p>
 
             <p className='text-xs text-neutral-500'>
@@ -130,6 +121,13 @@ export const FeedCard = ({ post }) => {
             </p>
           </div>
         </div>
+
+        {/* YouTube video title */}
+        {post.platform === "youtube" && post.title && (
+          <h3 className='mb-2 line-clamp-2 text-sm font-bold leading-6 text-neutral-900'>
+            {post.title}
+          </h3>
+        )}
 
         {/* Post caption */}
         <p className='line-clamp-4 flex-1 whitespace-pre-line text-sm leading-7 text-neutral-600'>
