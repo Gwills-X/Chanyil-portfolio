@@ -6,7 +6,7 @@ import ChayilVentures from "../components/ChayilVentures";
 const ChayilKingdomGlobal = () => {
   return (
     <main className='kingdom-page bg-white overflow-x-hidden selection:bg-[#C5A15B] selection:text-white'>
-      {/* ================= SECTION 1: CHAYIL KINGDOM ================= */}
+      {/* ================= SECTION 1: CHAYIL KINGDOM =================
       <section className='px-6 pb-16 pt-28 md:pb-24 md:pt-32'>
         <div className='mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16'>
           <motion.div
@@ -83,10 +83,10 @@ const ChayilKingdomGlobal = () => {
             </div>
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* ================= SECTION 2: CHAYIL GLOBAL ================= */}
-      <section className='px-6 pb-24 md:pb-32'>
+      <section className='px-6 pb-16 pt-28 md:pb-24 md:pt-28'>
         <motion.div
           className='mx-auto overflow-hidden rounded-[1.25rem_5.5rem_1.25rem_5.5rem] border border-[#101A32]/10 bg-[#F8EDEF]'
           initial={{ opacity: 0, y: 24 }}
