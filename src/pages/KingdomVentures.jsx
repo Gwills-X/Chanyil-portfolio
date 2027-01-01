@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
-import chayilLogo from "../images/image.png"; // Use your transparent version
+import chayilLogo from "../images/image.png";
+
+import ChayilVentures from "../components/ChayilVentures";
 
 const ChayilKingdomGlobal = () => {
   return (
@@ -145,6 +147,9 @@ const ChayilKingdomGlobal = () => {
           </div>
         </motion.div>
       </section>
+
+      {/* ================= SECTION 3: CHAYIL VENTURES ================= */}
+      <ChayilVentures />
     </main>
   );
 };
