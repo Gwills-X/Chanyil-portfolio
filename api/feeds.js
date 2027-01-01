@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     );
 
     url.searchParams.set("fields", fields);
-    url.searchParams.set("limit", "12");
+    url.searchParams.set("limit", "5");
     url.searchParams.set("access_token", accessToken);
 
     const response = await fetch(url.toString());
@@ -118,7 +118,7 @@ export default async function handler(req, res) {
     videosUrl.searchParams.set("part", "snippet,contentDetails");
 
     videosUrl.searchParams.set("playlistId", uploadsPlaylistId);
-    videosUrl.searchParams.set("maxResults", "12");
+    videosUrl.searchParams.set("maxResults", "5");
     videosUrl.searchParams.set("key", youtubeApiKey);
 
     const videosResponse = await fetch(videosUrl.toString());
