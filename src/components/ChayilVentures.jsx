@@ -10,6 +10,7 @@ import {
 
 import chayilAngelsLogo from "../images/chayil-angels.jpeg";
 import chayilLandsLogo from "../images/chayil-lands.jpeg";
+import chayil_digital from "../images/chayil_digital.jpg";
 
 const consultationLink =
   "https://calendly.com/channellechayil/free-consultation-call";
@@ -48,6 +49,7 @@ const ventures = [
     number: "03",
     name: "CHAYIL DIGITAL",
     tagline: "Creative Solutions. Digital Impact.",
+    logo: chayil_digital,
     icon: FaLaptop,
     paragraphs: [
       "Chayil Digital provides creative and digital solutions that help businesses, ministries, entrepreneurs and organisations communicate their vision, strengthen their online presence and connect with their audiences.",
@@ -117,7 +119,7 @@ const ChayilVentures = () => {
                       <img
                         src={venture.logo}
                         alt={`${venture.name} logo`}
-                        className='max-h-64 w-full max-w-[290px] object-contain transition-transform duration-700 group-hover:scale-105'
+                        className={`max-h-64 w-full max-w-[290px] object-contain transition-transform duration-700 group-hover:scale-105 ${venture.number === "03" ? "max-h-100" : "max-h-64"}`}
                       />
                     ) : (
                       <div className='flex flex-col items-center text-center'>

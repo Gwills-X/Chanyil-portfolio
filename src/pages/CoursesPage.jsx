@@ -51,9 +51,9 @@ const courses = [
       },
       {
         title: "Chayil Ministry Presence Course",
-        duration: "6 Weeks",
+        duration: "4 Sessions",
         format: "Weekly One-to-One Zoom Sessions (45 Minutes)",
-        price: "£250",
+        price: "£150",
         desc: "Designed for ministry leaders who want to build a clear, authentic and impactful ministry presence.",
         link: "https://docs.google.com/forms/d/e/1FAIpQLSfcX2FZ1nV7Cpwkpl_O6SC8Sz56MqEgwYxDZBGD1RrbrskW-g/viewform",
         cta: "Start the Course",
@@ -104,9 +104,10 @@ const courses = [
       {
         title: "Chayil Glow Up Bootcamp",
         duration: "5-Day Intensive Bootcamp",
+
         format:
           "Daily One-to-One Sessions + Teaching Videos + Workbook Exercises",
-        price: "Summer Programme",
+        price: "£150",
         desc: "A powerful transformation programme helping women rebuild confidence, identity and life direction.",
         link: "https://docs.google.com/forms/d/e/1FAIpQLSc5cmhknE50wNWxQVW_76Bz95zE32UxgtpT-DzCC_kH2ZFvDw/viewform",
         cta: "Register For The Bootcamp",
@@ -122,7 +123,7 @@ const courses = [
         title: "Strategic Consulting",
         duration: "4 Weeks",
         format: "Weekly One-to-One Zoom Sessions (45 Minutes)",
-        price: "£250",
+        price: "£200",
         desc: "Strategic sessions for individuals building businesses, ministries or personal brands.",
         link: "https://calendly.com/channellechayil/free-consultation-call",
         cta: "Book a Consulting Session",
